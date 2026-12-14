@@ -1,7 +1,5 @@
-import os
 from pymongo import MongoClient
 from pymongo.errors import ConnectionFailure
-from conector import ConectorMongoDB
 from dotenv import load_dotenv
 
 load_dotenv()
