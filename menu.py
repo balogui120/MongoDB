@@ -9,10 +9,10 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 OPCIONES = {
     "0": ("Cargar datos de prueba (seed)", "00_seed_datos.py"),
-    "1": ("Insertar un registro", "insertarRegistro.py"),
-    "2": ("Insertar varios registros", "InsertarVarios.py"),
-    "3": ("Actualizar un registro", "actualizarRegistro.py"),
-    "4": ("Actualizar varios registros", "actualizarVarios.py"),
+    "1": ("Insertar un registro", "01_insertarRegistro.py"),
+    "2": ("Insertar varios registros", "02_InsertarVarios.py"),
+    "3": ("Actualizar un registro", "03_actualizarRegistro.py"),
+    "4": ("Actualizar varios registros", "04_actualizarVarios.py"),
     "5": ("Buscar por un atributo", "05_buscar_un_atributo.py"),
     "6": ("Buscar por varios atributos", "06_buscar_varios_atributos.py"),
     "7": ("Buscar registros sin valores nulos en un atributo", "07_buscar_no_nulos.py"),
@@ -55,6 +55,10 @@ def main():
 
         descripcion, script = OPCIONES[opcion]
         script_path = os.path.join(BASE_DIR, script)
+
+        if not os.path.exists(script_path):
+            print(f"Error: no se encontró el script '{script}' en {BASE_DIR}.")
+            continue
 
         print(f"\n--- Ejecutando: {descripcion} ({script}) ---\n")
         resultado = subprocess.run([sys.executable, script_path], cwd=BASE_DIR)
